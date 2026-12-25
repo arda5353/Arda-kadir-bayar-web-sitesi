@@ -1,4 +1,4 @@
-// Fareyi gözleriyle izleyen 3D robot
+// Akbot: fareyi gözleriyle izleyen 3D robot
 {
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const canvas = document.getElementById('robot3d'), holder = canvas.parentElement;
@@ -43,8 +43,16 @@ if (gl) {
   // Gövde ve kollar
   put(new THREE.Mesh(new THREE.CylinderGeometry(.3, .38, .3, 24), grey), 0, -.3, 0, torso);
   put(block(1.75, 1.5, 1.25, .42, .2, white), 0, -1.15, 0, torso);
-  put(block(.86, .46, .1, .16, .03, dark), 0, -1.08, .62, torso);
-  const bars = [-.2, 0, .2].map(x => put(new THREE.Mesh(new THREE.PlaneGeometry(.09, .24), glow), x, -1.08, .69, torso));
+  put(block(1.24, .72, .1, .18, .03, dark), 0, -1.1, .62, torso);
+  const bars = [-.3, -.15, 0, .15, .3].map(x => put(new THREE.Mesh(new THREE.PlaneGeometry(.07, .17), glow), x, -1.27, .69, torso));
+  // Göğsündeki isim
+  const tag = document.createElement('canvas'); tag.width = 512; tag.height = 128;
+  const tagMap = new THREE.CanvasTexture(tag), write = () => {
+    const p = tag.getContext('2d'); p.clearRect(0, 0, 512, 128); p.fillStyle = '#fff'; p.font = '800 96px Syne, sans-serif'; p.textAlign = 'center'; p.textBaseline = 'middle';
+    p.fillText('AKBOT', 256, 68, 490); tagMap.needsUpdate = true;
+  };
+  put(new THREE.Mesh(new THREE.PlaneGeometry(1.08, .27), new THREE.MeshBasicMaterial({ map: tagMap, transparent: true })), 0, -.98, .69, torso);
+  write(); if (document.fonts) document.fonts.load('800 96px Syne').then(() => { write(); if (calm) draw(); }).catch(() => {});
   const arms = [-1, 1].map(s => {
     const g = new THREE.Group(); g.position.set(s * 1.02, -.72, 0); torso.add(g);
     put(new THREE.Mesh(new THREE.SphereGeometry(.2, 20, 16), grey), 0, 0, 0, g);
@@ -64,11 +72,13 @@ if (gl) {
     tx = lim((px - b.left - b.width / 2) / Math.max(320, innerWidth * .45)); ty = lim((py - b.top - b.height * .4) / Math.max(260, innerHeight * .5));
     seenAt = now;
   };
-  const cheer = () => { joy = now; if (calm) draw(); };
+  const bubble = document.getElementById('balon'); let hush = 0;
+  const say = text => { bubble.textContent = text; bubble.classList.add('ac'); clearTimeout(hush); hush = setTimeout(() => bubble.classList.remove('ac'), 4500); };
+  const cheer = text => { joy = now; say(text); if (calm) draw(); };
   addEventListener('pointermove', e => lookAt(e.clientX, e.clientY), { passive: true });
   addEventListener('pointerdown', e => lookAt(e.clientX, e.clientY), { passive: true });
-  canvas.addEventListener('click', cheer);
-  addEventListener('mesaj-kopyalandi', cheer);
+  canvas.addEventListener('click', () => cheer("Selam, ben Akbot!\nArda'nın robotuyum."));
+  addEventListener('mesaj-kopyalandi', () => cheer("Mesajın hazır!\nŞimdi LinkedIn'den gönder."));
   const watch = e => { const b = e.target.getBoundingClientRect(); lookAt(b.left + Math.min(b.width, e.target.value.length * 9), b.top + 30); };
   document.querySelectorAll('#form input,#form textarea').forEach(el => { el.addEventListener('focus', watch); el.addEventListener('input', watch); });
 
