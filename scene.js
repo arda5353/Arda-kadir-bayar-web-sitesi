@@ -7,7 +7,7 @@ try { gl = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
 catch (e) { canvas.hidden = true; holder.querySelector('img').hidden = false; holder.querySelector('p').hidden = true; }
 if (gl) (document.fonts ? document.fonts.load('800 40px Syne').catch(() => {}) : Promise.resolve()).then(() => start(gl));
 
-const QR = '1fc51f7f,104e2941,1750445d,1752ee5d,1758df5d,10563941,1fd5557f,1d7300,17cdca7c,1d8a06f1,1e522520,e14410a,1679fa0c,a1e53f1,136bbd0c,53f27a2,1f780a0c,173897f5,127fe1f4,1130b602,14e069f7,17151f,1fc5375c,10506312,17572df7,17555d0f,175533fe,104f815a,1fd448e4'; // linkedin.com/in/arda-kadir-bayar
+const QR = '1fc25727f,104a30d41,175e63c5d,17562f35d,17557275d,10508c941,1fd55557f,1d12f00,17c2c857c,d8496a6d,df0f41d6,142f97a9e,1efb5f2bb,1db82e663,94ab84fa,db6229ec,50a85b1,179c0fbed,115869c34,122a90e7e,1de506198,1da8bf645,1474c108e,161a50dff,13d78c7f2,171fb15,1fc678756,105c6df1c,175d511fa,1756eee9f,175cf9fe4,104ae0e1c,1fd8ea7a2'; // linkedin.com/in/arda-kadir-bayar-25791b250
 
 function start(gl) {
   gl.outputEncoding = THREE.sRGBEncoding;
@@ -45,7 +45,7 @@ function start(gl) {
     x.fillStyle = '#c4c4c4'; x.font = '500 27px Syne, sans-serif'; x.fillText('Yazılım geliştirici', 252, 136);
     // LinkedIn adresinin QR kodu
     x.fillStyle = '#fff'; x.fillRect(67, 180, 370, 370); x.fillStyle = '#000';
-    QR.split(',').forEach((r, i) => [...parseInt(r, 16).toString(2).padStart(29, '0')].forEach((b, k) => { if (b === '1') x.fillRect(107 + k * 10, 220 + i * 10, 10, 10); }));
+    QR.split(',').forEach((r, i) => [...parseInt(r, 16).toString(2).padStart(33, '0')].forEach((b, k) => { if (b === '1') x.fillRect(103 + k * 9, 216 + i * 9, 9, 9); }));
     x.fillStyle = '#fff'; x.font = '700 30px Syne, sans-serif'; x.fillText("LinkedIn'de bul", 252, 618);
   }));
   back.position.set(0, -.04, -.122); back.rotation.y = Math.PI;
