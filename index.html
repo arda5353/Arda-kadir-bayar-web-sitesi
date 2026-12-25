@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arda Kadir Bayar</title>
-<meta name="claude:search" content="Arda Kadir Bayar'ın kişisel portfolyo sitesi: başarılar, deneyim, eğitim, sertifikalar, teknolojiler ve LinkedIn üzerinden iletişim. Siyah ve gri, ızgara zeminde gezinen yumuşak ışıklı tasarım; açılış ekranı, boyun askısında sallanan, çekilebilen ve her yöne döndürülebilen 3D fotoğraf kartı ve sekmeli portfolyo bölümü var. Personal portfolio, online CV, resume, developer portfolio.">
+<meta name="claude:search" content="Arda Kadir Bayar'ın kişisel portfolyo sitesi: başarılar, deneyim, eğitim, sertifikalar, teknolojiler ve LinkedIn üzerinden iletişim. Siyah ve gri, ızgara zeminde gezinen yumuşak ışıklı tasarım; açılış ekranı, boyun askısında sallanan, çekilebilen ve döndürülebilen 3D fotoğraf kartı (arkasında LinkedIn QR kodu), HayatNFC projesi, sekmeli portfolyo, kayan teknoloji şeridi ve fareyi izleyen 3D robot var. Personal portfolio, online CV, resume, developer portfolio.">
 <meta name="description" content="Bulut bilişim öğrencisi ve yazılım geliştirici Arda Kadir Bayar'ın portfolyosu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Syne:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
 <link rel="stylesheet" href="style.css">
-<script>try{if(sessionStorage.getItem('giris'))document.documentElement.classList.add('gordu');sessionStorage.setItem('giris','1')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('giris2'))document.documentElement.classList.add('gordu');sessionStorage.setItem('giris2','1')}catch(e){}</script>
 </head>
 <body>
 <svg hidden><defs>
@@ -25,6 +25,7 @@
 <symbol id="kalem" viewBox="0 0 24 24"><path d="M3 21l1.500-6L16 3.500l4.500 4.500L9 19.500zM13.500 6l4.500 4.500"/></symbol>
 <symbol id="ofis" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM8.500 11h7M8.500 15h7M8.500 7h3"/></symbol>
 <symbol id="robot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M1.500 12.500v4M22.500 12.500v4M9 16.500h6"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="12.500" r=".8"/><circle cx="15" cy="12.500" r=".8"/></symbol>
+<symbol id="nfc" viewBox="0 0 24 24"><path d="M6 8.500a7 7 0 0 1 0 7M10 6a11 11 0 0 1 0 12M14 3.500a15.500 15.500 0 0 1 0 17"/></symbol>
 <symbol id="ag" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></symbol>
 </defs></svg>
 
@@ -35,7 +36,7 @@
 <strong>Portfolyoma hoş geldin</strong><span>Arda Kadir Bayar</span>
 </div></div>
 
-<nav aria-label="Bölümler"><b>Arda Kadir Bayar</b><a href="#giris" class="on">Giriş</a><a href="#hakkimda">Hakkımda</a><a href="#portfolyo">Portfolyo</a><a href="#iletisim">İletişim</a></nav>
+<nav aria-label="Bölümler"><b>Arda Kadir Bayar</b><a href="#giris" class="on">Giriş</a><a href="#hakkimda">Hakkımda</a><a href="#projeler">Projeler</a><a href="#portfolyo">Portfolyo</a><a href="#iletisim">İletişim</a></nav>
 
 <main>
 <section id="giris" class="hero">
@@ -45,12 +46,14 @@
 <p class="mono type" aria-hidden="true"><span id="yaz">Bulut bilişim öğrencisi</span><em>_</em></p>
 <p class="lead">Bulut bilişim okuyorum, Python ve yapay zekâ entegrasyonu projeleri geliştiriyorum.</p>
 <ul class="chips"><li>Python</li><li>C#</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Robotik kodlama</li></ul>
-<a class="mono dim more" href="#portfolyo">↓ Çalışmalarıma göz at</a>
+<a class="mono dim more" href="#projeler">↓ Çalışmalarıma göz at</a>
 </div>
-<div class="card3d"><canvas id="kart" role="img" aria-label="Boyun askısına takılı, Arda Kadir Bayar'ın fotoğrafının olduğu 3D kart"></canvas><img src="arda-kart.jpg" alt="Arda Kadir Bayar" hidden><p class="mono dim">Kartı ya da ipi çek, yanından sürükleyip döndür</p></div>
+<div class="card3d"><canvas id="kart" role="img" aria-label="Boyun askısına takılı, Arda Kadir Bayar'ın fotoğrafının olduğu 3D kart"></canvas><img src="arda-kart.jpg" alt="Arda Kadir Bayar" hidden><p class="mono dim">Kartı çek, döndür ya da dokunup arkasını çevir</p></div>
 </section>
 
-<section id="hakkimda" class="fx">
+<div class="serit" aria-hidden="true"><div><p><i class="devicon-python-plain"></i>Python<i class="devicon-csharp-plain"></i>C#<i class="devicon-javascript-plain"></i>JavaScript<i class="devicon-html5-plain"></i>HTML<i class="devicon-css3-plain"></i>CSS<i class="devicon-linux-plain"></i>Linux<svg><use href="#robot"/></svg>Robotik kodlama<svg><use href="#zeka"/></svg>Yapay zekâ</p></div></div>
+
+<section id="hakkimda">
 <div class="about">
 <div>
 <p class="mono dim">Hakkımda</p>
@@ -68,7 +71,23 @@
 </div>
 </section>
 
-<section id="portfolyo" class="fx">
+<section id="projeler">
+<h2 class="mid">Projelerim</h2>
+<p class="sub">Geliştirdiğim ve denediğim işler</p>
+<article class="proje">
+<div class="sahne" aria-hidden="true"><i></i><i></i><i></i><span><svg><use href="#nfc"/></svg></span></div>
+<div class="bilgi">
+<p class="mono dim">Öğrenci projesi, prototip</p>
+<h3>HayatNFC</h3>
+<p>Afet anında görevlilerin acil sağlık bilgilerine NFC etiketinden hızlıca ulaşması için hazırladığım web sitesi. Katılımcı kaydı, görevli paneli ve NFC okuyucu ekranları var.</p>
+<p>Demo olarak çalışır, gerçek bir sağlık sistemi değildir.</p>
+<ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web NFC</li></ul>
+<p class="row"><a class="btn white" href="https://arda5353.github.io/NfcWebSitesi/">Demoyu aç <svg><use href="#ok"/></svg></a><a class="btn" href="https://github.com/arda5353/NfcWebSitesi">GitHub'da gör</a></p>
+</div>
+</article>
+</section>
+
+<section id="portfolyo">
 <h2 class="mid">Portfolyo</h2>
 <p class="sub">Derecelerim, çalıştığım yerler, sertifikalarım ve kullandığım teknolojiler</p>
 <div class="tabs" role="tablist" aria-label="Portfolyo"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">Başarılar</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Deneyim</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Sertifikalar</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Teknolojiler</button></div>
@@ -80,11 +99,12 @@
 <article><div class="cover">İtalya</div><h3>Yurt dışı staj bursu</h3><p>Geolumen'deki stajımı bu bursla yaptım.</p><small>2025</small></article>
 </div>
 
-<div role="tabpanel" id="p1" aria-labelledby="t1" class="grid jobs" hidden>
+<div role="tabpanel" id="p1" aria-labelledby="t1" class="jobs" hidden>
+<i class="cizgi" aria-hidden="true"></i>
+<article><small>2026, devam ediyor</small><h3>Karabük Üniversitesi</h3><p>Bulut Bilişim Operatörlüğü. Veri merkezi operasyonları, sunucu yapılandırması ve bulut altyapı güvenliği.</p></article>
 <article><small>2024 – günümüz</small><h3>Yazılım geliştirici, serbest</h3><p>Uzaktan Python ve yapay zekâ entegrasyonu projeleri geliştiriyor, zaman planını ve yönetimini kendim yürütüyorum.</p></article>
 <article><small>23 Nisan – 7 Mayıs 2025</small><h3>Stajyer yazılım geliştirici, Geolumen</h3><p>İtalya'da uluslararası bir ekipte çalıştım, farklı kültürlerden insanlarla ekip çalışması deneyimi kazandım.</p></article>
 <article><small>2024, lise dönem stajı</small><h3>Dönem stajyeri, Türk Telekom</h3><p>Ankara'da ekip içi koordinasyonda, departmanlar arası iletişimde ve kurumsal süreçlerde aktif rol aldım.</p></article>
-<article><small>2026, devam ediyor</small><h3>Karabük Üniversitesi</h3><p>Bulut Bilişim Operatörlüğü. Veri merkezi operasyonları, sunucu yapılandırması ve bulut altyapı güvenliği.</p></article>
 <article><small>2024 mezunu</small><h3>Atatürk Mesleki ve Teknik Anadolu Lisesi</h3><p>Bilişim Teknolojileri, Yazılım Geliştirme.</p></article>
 </div>
 
@@ -104,10 +124,11 @@
 </div>
 </section>
 
-<section id="iletisim" class="fx">
+<section id="iletisim">
 <h2 class="mid">İletişim</h2>
 <p class="sub">Bir fikrin ya da projen varsa bana yaz</p>
 <div class="contact">
+<div class="robot"><canvas id="robot3d" role="img" aria-label="Fareni gözleriyle izleyen 3D robot"></canvas><p class="mono dim">Robota dokun, sana el sallasın</p></div>
 <form id="form" class="box">
 <h3>Bana yaz</h3><p>Mesajını hazırla, kopyala ve LinkedIn'den gönder.</p>
 <label for="ad">Adın</label><input id="ad" autocomplete="name" maxlength="80">
@@ -124,5 +145,6 @@
 <script src="site.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="scene.js"></script>
+<script src="robot.js"></script>
 </body>
 </html>

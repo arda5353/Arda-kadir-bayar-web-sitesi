@@ -7,6 +7,8 @@ try { gl = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
 catch (e) { canvas.hidden = true; holder.querySelector('img').hidden = false; holder.querySelector('p').hidden = true; }
 if (gl) (document.fonts ? document.fonts.load('800 40px Syne').catch(() => {}) : Promise.resolve()).then(() => start(gl));
 
+const QR = '1fc51f7f,104e2941,1750445d,1752ee5d,1758df5d,10563941,1fd5557f,1d7300,17cdca7c,1d8a06f1,1e522520,e14410a,1679fa0c,a1e53f1,136bbd0c,53f27a2,1f780a0c,173897f5,127fe1f4,1130b602,14e069f7,17151f,1fc5375c,10506312,17572df7,17555d0f,175533fe,104f815a,1fd448e4'; // linkedin.com/in/arda-kadir-bayar
+
 function start(gl) {
   gl.outputEncoding = THREE.sRGBEncoding;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
@@ -39,8 +41,12 @@ function start(gl) {
   const back = face(2.52, 3.5, paint(504, 700, x => {
     const g = x.createLinearGradient(0, 0, 504, 700); g.addColorStop(.3, '#0d0d0d'); g.addColorStop(.5, '#4a4a4a'); g.addColorStop(.7, '#0d0d0d');
     x.fillStyle = g; x.fillRect(0, 0, 504, 700); x.fillStyle = '#fff'; x.font = '800 76px Syne, sans-serif';
-    ['Arda', 'Kadir', 'Bayar'].forEach((t, i) => x.fillText(t, 44, 330 + i * 80));
-    x.fillStyle = '#c4c4c4'; x.font = '500 30px Syne, sans-serif'; x.fillText('Yazılım geliştirici', 44, 640);
+    x.textAlign = 'center'; x.font = '800 42px Syne, sans-serif'; x.fillText('Arda Kadir Bayar', 252, 92, 440);
+    x.fillStyle = '#c4c4c4'; x.font = '500 27px Syne, sans-serif'; x.fillText('Yazılım geliştirici', 252, 136);
+    // LinkedIn adresinin QR kodu
+    x.fillStyle = '#fff'; x.fillRect(67, 180, 370, 370); x.fillStyle = '#000';
+    QR.split(',').forEach((r, i) => [...parseInt(r, 16).toString(2).padStart(29, '0')].forEach((b, k) => { if (b === '1') x.fillRect(107 + k * 10, 220 + i * 10, 10, 10); }));
+    x.fillStyle = '#fff'; x.font = '700 30px Syne, sans-serif'; x.fillText("LinkedIn'de bul", 252, 618);
   }));
   back.position.set(0, -.04, -.122); back.rotation.y = Math.PI;
   const metal = new THREE.MeshStandardMaterial({ color: 0x8a8a8a, roughness: .3, metalness: .5 });
@@ -52,12 +58,16 @@ function start(gl) {
   hang.add(body, front, back, ring, clip, clamp); card.add(hang); scene.add(card);
 
   // İp noktaları; son nokta kartın merkezi
-  const N = 9, SEG = .5, ARM = CH / 2 + .5, TOP = 5.6;
+  const N = 9, SEG = .5, ARM = CH / 2 + .5, TOP = 5.6, DROP = 8;
   const pts = Array.from({ length: N + 1 }, (_, i) => {
     const y = i < N ? TOP - i * SEG : TOP - (N - 1) * SEG - ARM, a = calm ? 0 : .3;
     const p = new THREE.Vector3(Math.sin(a) * (TOP - y), TOP - (TOP - y) * Math.cos(a), 0);
+    if (!calm) p.y += DROP;
     return { p, o: p.clone() };
   });
+  // Perde açılınca askı yukarıdan iner
+  let fall = calm ? 0 : -1, speed = 0;
+  if (!calm) (window.perde || Promise.resolve()).then(() => { fall = DROP; });
 
   // Kumaş şerit
   const S = 48, pos = new Float32Array((S + 1) * 6), uv = new Float32Array((S + 1) * 4), idx = [];
@@ -129,6 +139,11 @@ function start(gl) {
   const d = new THREE.Vector3(), goal = new THREE.Vector3();
   const mass = i => i === 0 ? 0 : held && i === at ? .02 : i === N ? .18 : 1; // küçük değer = ağır
   function physics() {
+    if (fall < 0) return;
+    if (fall > 0) {
+      speed = Math.min(speed + .0022, .13, .02 + fall * .06); fall = Math.max(0, fall - speed); if (fall < .01) fall = 0;
+      pts[0].p.y = pts[0].o.y = TOP + fall;
+    }
     pts.forEach((q, i) => {
       if (!i) return;
       const x = q.p.x, y = q.p.y, z = q.p.z;
