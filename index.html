@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arda Kadir Bayar</title>
-<meta name="claude:search" content="Arda Kadir Bayar'ın kişisel portfolyo sitesi: başarılar, deneyim, eğitim, sertifikalar, teknolojiler ve LinkedIn üzerinden iletişim. Siyah ve gri, 3D animasyonlu tasarım: boyun askısında sallanan ve çekilebilen fotoğraf kartı (arkasında LinkedIn QR kodu), kaydırdıkça koddan sinir ağına, beyne ve buluta dönüşen parçacıklar, bulut, sanallaştırma, Linux ve ağ derslerini canlandıran 3D sunucular, kod satırlarıyla yönetilen küpler, HayatNFC projesi, sekmeli portfolyo ve hazır sorulara cevap veren 3D robot Akbot. Personal portfolio, online CV, resume, developer portfolio.">
+<meta name="claude:search" content="Arda Kadir Bayar'ın kişisel portfolyo sitesi: başarılar, deneyim, eğitim, sertifikalar, teknolojiler ve LinkedIn üzerinden iletişim. Siyah ve gri, 3D animasyonlu tasarım: boyun askısında sallanan ve çekilebilen fotoğraf kartı (arkasında LinkedIn QR kodu), kaydırdıkça koddan sinir ağına, beyne ve buluta dönüşen parçacıklar, bulut, sanallaştırma, Linux ve ağ derslerini canlandıran 3D sunucular, kod satırlarıyla yönetilen küpler, HayatNFC projesi, sekmeli portfolyo hazır sorulara cevap veren 3D robot Akbot ve komut yazılan terminal; LinkedIn ve GitHub bağlantıları. Personal portfolio, online CV, resume, developer portfolio.">
 <meta name="description" content="Bulut bilişim öğrencisi ve yazılım geliştirici Arda Kadir Bayar'ın portfolyosu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Syne:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
-<link rel="stylesheet" href="style.css?v=e76dad2d">
+<link rel="stylesheet" href="style.css?v=4fbbedee">
 <script>try{if(sessionStorage.getItem('giris2'))document.documentElement.classList.add('gordu');sessionStorage.setItem('giris2','1')}catch(e){}</script>
 </head>
 <body>
@@ -152,27 +152,29 @@
 
 <section id="iletisim">
 <h2 class="mid">İletişim</h2>
-<p class="sub">Bir fikrin ya da projen varsa bana yaz</p>
+<p class="sub">Bir fikrin ya da projen varsa bana ulaş</p>
 <div class="contact">
 <div class="robot"><p id="balon" aria-hidden="true"></p><p id="balon-oku" class="gizli" role="status"></p><canvas id="robot3d" role="img" aria-label="Akbot, fareni gözleriyle izleyen 3D robot"></canvas>
 <div class="sorular" role="group" aria-label="Akbot'a sor"><button type="button" data-cevap="Bulut bilişim öğrencisi ve yazılım geliştirici. Ankara'da yaşıyor.">Arda kim?</button><button type="button" data-cevap="Python, C#, JavaScript, HTML ve CSS. Robotik kodlama da var.">Hangi dilleri biliyor?</button><button type="button" data-cevap="İyi! Yapay zekâ hackathonunda ikinci oldu, Python projelerinde de kullanıyor.">Yapay zekâyla arası nasıl?</button><button type="button" data-cevap="HayatNFC. Ekip arkadaşlarıyla yaptığı acil sağlık kimliği.">Projesi ne?</button></div></div>
-<form id="form" class="box">
-<h3>Bana yaz</h3><p>Mesajını hazırla, kopyala ve LinkedIn'den gönder.</p>
-<label for="ad">Adın</label><input id="ad" autocomplete="name" maxlength="80">
-<label for="mesaj">Mesajın</label><textarea id="mesaj" rows="5" maxlength="1500" required></textarea>
-<button class="btn white"><svg><use href="#kopya"/></svg>Mesajı kopyala</button>
-<p id="durum" role="status"></p>
-<a class="link" href="https://www.linkedin.com/in/arda-kadir-bayar-25791b250/"><span><b>LinkedIn</b>Arda Kadir Bayar</span><svg><use href="#ok"/></svg></a>
-</form>
+<div class="box ulas">
+<h3>Bana ulaş</h3>
+<div class="hesap">
+<a href="https://www.linkedin.com/in/arda-kadir-bayar-25791b250/"><i class="devicon-linkedin-plain" aria-hidden="true"></i>LinkedIn</a>
+<a href="https://github.com/arda5353"><i class="devicon-github-original" aria-hidden="true"></i>GitHub</a>
+</div>
+<div class="terminal"><div id="ekran" role="log" aria-label="Terminal çıktısı" tabindex="0"><p>Hoş geldin! Bir komut yaz ya da aşağıdan seç.</p></div>
+<form id="komut"><label for="satir">misafir@arda:~$</label><input id="satir" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="60" placeholder="yardım"></form></div>
+<div class="sorular" role="group" aria-label="Hazır komutlar"><button type="button" data-komut="hakkımda">hakkımda</button><button type="button" data-komut="projeler">projeler</button><button type="button" data-komut="sertifikalar">sertifikalar</button><button type="button" data-komut="diller">diller</button><button type="button" data-komut="yardım">yardım</button></div>
+</div>
 </div>
 </section>
 </main>
 <dialog id="buyuk" aria-label="Sertifika"><img alt=""><p><button class="btn" id="geri" type="button">Önceki</button><button class="btn" id="ileri" type="button">Sonraki</button><button class="btn white" id="kapat" type="button">Kapat</button></p></dialog>
 <footer>© 2026 Arda Kadir Bayar</footer>
-<script src="site.js?v=904011c9"></script>
+<script src="site.js?v=3467d99d"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="scene.js?v=b0365707"></script>
-<script src="robot.js?v=1a738210"></script>
+<script src="robot.js?v=24e468dc"></script>
 <script src="yapayzeka.js?v=1dcba45e"></script>
 </body>
 </html>

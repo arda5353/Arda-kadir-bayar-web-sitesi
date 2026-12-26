@@ -76,12 +76,16 @@ dialog img{display:block;max-width:100%;max-height:calc(94vh - 80px);width:auto;
 dialog p{display:flex;justify-content:center;gap:10px;margin-top:16px}dialog .btn:not(.white){background:#1a1a1a}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:40px}
 .box{padding:clamp(22px,3vw,40px)}.box h3{font-size:26px}
-form{display:grid;gap:10px;align-content:start}form p{color:var(--soft)}
-label{margin-top:8px;font-weight:600}
-input,textarea{width:100%;padding:13px 16px;border-radius:12px;border:1px solid #ffffff3a;background:#0f0f0f;color:#fff;font:16px/1.5 Syne,sans-serif;resize:vertical}
-form .btn{margin-top:10px}#durum:empty{display:none}
-.link{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:14px 18px;border-radius:12px;background:#0f0f0f;border:1px solid var(--line);text-decoration:none}
-.link:hover{background:#2a2a2a}.link span{color:var(--soft)}.link b{display:block;color:#fff}
+.ulas{display:grid;gap:18px}
+.hesap{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.hesap a{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 18px;border-radius:14px;background:#f1f1f1;color:#0b0b0b;font-weight:700;text-decoration:none;transition:background .2s,transform .2s}
+.hesap a:hover{background:#cfcfcf;transform:translateY(-2px)}.hesap i{font-size:26px}
+.terminal{border-radius:14px;border:1px solid #ffffff3a;background:#0b0b0b;font:15px/1.55 "Space Mono",ui-monospace,monospace;overflow:hidden}
+#ekran{height:230px;padding:14px 16px;overflow-y:auto;overflow-wrap:anywhere;color:#c4c4c4}#ekran .girilen{margin-top:8px;color:#fff}#ekran a{color:#fff;text-underline-offset:4px;display:inline-block;padding:3px 0}
+#komut{display:flex;align-items:center;gap:10px;padding:0 16px;border-top:1px solid var(--line)}#komut label{flex:none;color:#9d9d9d}
+#komut input{flex:1;min-height:50px;border:0;background:none;color:#fff;font:16px "Space Mono",ui-monospace,monospace;outline-offset:-4px}#komut input::placeholder{color:#7d7d7d}
+.terminal:focus-within{border-color:#fff}#komut input:focus-visible{outline:none}
+.ulas .sorular{justify-content:flex-start}.ulas .sorular button{font:14px "Space Mono",ui-monospace,monospace;padding:0 14px}
 footer{padding:20px 16px 40px;text-align:center;color:var(--dim);font-size:15px}
 
 #intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;overflow:hidden;}

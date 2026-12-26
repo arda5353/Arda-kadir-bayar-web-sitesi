@@ -1,4 +1,4 @@
-// Menü, yazı efekti, sekmeler, mesaj kopyalama
+// Menü, yazı efekti, sekmeler, terminal
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -125,25 +125,44 @@ $('#kapat').addEventListener('click', () => box.close());
 box.addEventListener('click', e => { if (e.target === box) box.close(); });
 box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') enlarge(shown + 1); if (e.key === 'ArrowLeft') enlarge(shown - 1); });
 
-// Yarım kalan mesaj sayfa yenilenince kaybolmaz
-for (const id of ['ad', 'mesaj']) {
-  const el = $('#' + id);
-  try { el.value = sessionStorage.getItem('taslak-' + id) || ''; } catch (e) {}
-  el.addEventListener('input', () => { try { sessionStorage.setItem('taslak-' + id, el.value); } catch (e) {} });
-}
-
-// Mesajı panoya kopyala
-$('#form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const ad = $('#ad').value.trim(), text = $('#mesaj').value.trim();
-  if (!text) { $('#durum').textContent = 'Önce mesajını yaz.'; return; }
-  try {
-    await navigator.clipboard.writeText('Merhaba Arda,\n\n' + text + (ad ? '\n\n' + ad : ''));
-    $('#durum').textContent = "Kopyalandı. Şimdi LinkedIn'i açıp yapıştırabilirsin.";
-    dispatchEvent(new Event('mesaj-kopyalandi'));
-  } catch (err) {
-    $('#mesaj').select();
-    $('#durum').textContent = 'Tarayıcı izin vermedi. Metni seçtim, elle kopyalayabilirsin.';
-  }
+// Terminal: yazılan ya da seçilen komutun cevabı ekrana dökülür
+const screen = $('#ekran'), field = $('#satir'), past = []; let at = 0;
+const print = (text, cls, href) => {
+  const p = document.createElement('p'); if (cls) p.className = cls;
+  if (href) { const a = document.createElement('a'); a.href = href; a.textContent = text; p.append(a); } else p.textContent = text;
+  screen.append(p); while (screen.children.length > 120) screen.firstChild.remove();
+  return p;
+};
+const linkedin = 'https://www.linkedin.com/in/arda-kadir-bayar-25791b250/', github = 'https://github.com/arda5353';
+const commands = {
+  yardim: () => { print('hakkımda, projeler, deneyim, sertifikalar, diller, dersler, iletişim, temizle'); print('Birkaç tane de gizli komut var, bulabilirsen :)'); },
+  hakkimda: () => { print("Arda Kadir Bayar. Bulut bilişim öğrencisi ve yazılım geliştirici. Ankara'da yaşıyor."); print('Hakkımda bölümüne git', '', '#hakkimda'); },
+  projeler: () => { print('HayatNFC: ekip arkadaşlarımla geliştirdiğimiz acil sağlık kimliği.'); print('Demoyu aç', '', 'https://emirnetwork.github.io/hayatnfc/'); },
+  deneyim: () => { $$('.jobs article').forEach(a => print(a.querySelector('h3').textContent + ' (' + a.querySelector('small').textContent + ')')); },
+  sertifikalar: () => { $$('.cert').forEach(c => print(c.querySelector('b').textContent + ', ' + c.querySelector('small').textContent)); print('Sertifikaları gör', '', '#portfolyo').addEventListener('click', () => pick(2)); },
+  diller: () => print('Python, C#, JavaScript, HTML, CSS'),
+  dersler: () => { print('Bulut mimarileri, sanallaştırma, Linux ve Unix, ağ temelleri'); print('3D olarak dene', '', '#lab'); },
+  iletisim: () => { print('LinkedIn', '', linkedin); print('GitHub', '', github); },
+  temizle: () => screen.replaceChildren(),
+  dans: () => { print('Akbot dansa kalktı!'); dispatchEvent(new Event('akbot-dans')); },
+  merhaba: () => print('Merhaba! Hoş geldin.'),
+  whoami: () => print('misafir'),
+  ls: () => print('hakkımda  projeler  deneyim  sertifikalar  dersler'),
+  sudo: () => print('Güzel denemeydi, ama burada yetki bende.'),
+};
+Object.assign(commands, { help: commands.yardim, clear: commands.temizle, selam: commands.merhaba, dance: commands.dans, linkedin: () => print('LinkedIn', '', linkedin), github: () => print('GitHub', '', github) });
+const plain = s => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const runLine = text => {
+  text = text.trim(); if (!text) return;
+  past.push(text); at = past.length; print('misafir@arda:~$ ' + text, 'girilen');
+  const name = plain(text).split(/\s+/)[0];
+  if (Object.hasOwn(commands, name)) commands[name](); else print(`"${text}" diye bir komut yok. yardım yazarsan hepsini görürsün.`);
+  screen.scrollTop = screen.scrollHeight;
+};
+$('#komut').addEventListener('submit', e => { e.preventDefault(); runLine(field.value); field.value = ''; });
+field.addEventListener('keydown', e => {
+  const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!d || !past.length) return;
+  e.preventDefault(); at = Math.max(0, Math.min(past.length, at + d)); field.value = past[at] || '';
 });
+$$('[data-komut]').forEach(b => b.addEventListener('click', () => runLine(b.dataset.komut)));
 }

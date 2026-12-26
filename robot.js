@@ -96,10 +96,10 @@ if (gl) {
   };
   const cheer = text => { joy = now; say(text); if (calm) draw(); };
   canvas.addEventListener('click', () => cheer("Selam, ben Akbot!\nArda hakkında bir soru seç."));
-  addEventListener('mesaj-kopyalandi', () => cheer("Mesajın hazır!\nŞimdi LinkedIn'den gönder."));
+  let dance = -1e9; addEventListener('akbot-dans', () => { cheer('Müziği aç!'); dance = now; });
   document.querySelectorAll('.sorular button').forEach(b => b.addEventListener('click', () => { lookAt(...(q => [q.left + q.width / 2, q.top])(b.getBoundingClientRect())); cheer(b.dataset.cevap); }));
   const watch = e => { const b = e.target.getBoundingClientRect(); lookAt(b.left + Math.min(b.width, e.target.value.length * 9), b.top + 30); };
-  document.querySelectorAll('#form input,#form textarea').forEach(el => { el.addEventListener('focus', watch); el.addEventListener('input', watch); });
+  document.querySelectorAll('#satir').forEach(el => { el.addEventListener('focus', watch); el.addEventListener('input', watch); });
 
   function draw() {
     const t = now / 1000, j = calm && joy >= 0 ? .5 : (now - joy) / 1000, glad = j < 3, talking = now < talk;
@@ -124,6 +124,14 @@ if (gl) {
       });
       b.lamp.material.color.setScalar(.55 + .45 * Math.sin(t * (talking ? 14 : 3.2)));
       b.bars.forEach((m, i) => { m.scale.y = .45 + .55 * Math.abs(Math.sin(t * (talking ? 9 : 2.6) + i * .9)); });
+    });
+    // Terminaldeki gizli dans komutu
+    const ds = (now - dance) / 1000, dk = calm ? 0 : Math.max(0, Math.min(1, ds * 3, (6 - ds) * 2));
+    bots.forEach(b => {
+      const beat = t * 7.5; b.bot.rotation.set(0, ds > 2.6 && ds < 3.8 ? (1 - Math.cos((ds - 2.6) / 1.2 * Math.PI)) * Math.PI : 0, Math.sin(beat) * .13 * dk); b.bot.position.x = Math.sin(beat / 2) * .35 * dk;
+      if (!dk) return; b.bot.position.y += Math.abs(Math.sin(beat)) * .28 * dk; b.head.rotation.z += Math.sin(beat + .6) * .16 * dk;
+      b.arms.forEach((g, i) => { const o = i ? 1 : -1; g.rotation.z = mix(g.rotation.z, o * (1.5 + Math.sin(beat + (i ? 0 : Math.PI)) * 1.1), .35 * dk); });
+      b.eyes.forEach(e => { e.visible = false; }); b.happy.forEach(e => { e.visible = true; });
     });
     marks.forEach((h, i) => {
       const k = (j - .2 - i * .22) / 2.2; h.visible = k > 0 && k < 1; if (!h.visible) return;
