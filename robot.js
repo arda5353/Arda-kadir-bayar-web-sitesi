@@ -33,7 +33,7 @@ const answers = [
 // Cevap hem yazılan satırın altında hem Akbot'un balonunda görünür
 const reply = document.getElementById('cevap');
 const ask = text => {
-  text = text.trim(); if (!text) return; const hit = answers.find(a => a[0].test(plain(text))), out = hit ? hit[1] : "Bunu bilmiyorum. LinkedIn'den Arda'ya sorabilirsin.";
+  text = text.trim(); if (!text) return; const hit = answers.find(a => a[0].test(plain(text))), out = hit ? hit[1] : "Bunu bilmiyorum. Gmail küpüne dokunup Arda'ya sorabilirsin.";
   reply.hidden = false; reply.children[0].textContent = text; reply.children[1].textContent = out; reply.classList.remove('yeni'); void reply.offsetWidth; reply.classList.add('yeni');
   say(out, true); event('akbot', hit ? hit[2] || 'sevin' : 'uzgun');
   // Telefonda klavye kapanır ki cevap görünsün; dans ve küpler için sahneye çıkılır
