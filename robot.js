@@ -9,7 +9,7 @@ const bubble = document.getElementById('balon'), full = document.getElementById(
 const say = (text, quiet) => {
   clearInterval(typing); clearTimeout(hush); if (!quiet) full.textContent = text; bubble.classList.add('ac'); talkEnd = performance.now() + text.length * 22;
   if (calm) { bubble.textContent = text; return; }
-  let n = 0; bubble.textContent = ''; typing = setInterval(() => { bubble.textContent = text.slice(0, ++n); if (n >= text.length) { clearInterval(typing); hush = setTimeout(() => bubble.classList.remove('ac'), quiet ? 2500 : 8000); } }, 22);
+  let n = 0; bubble.textContent = ''; typing = setInterval(() => { bubble.textContent = text.slice(0, ++n); if (n >= text.length) { clearInterval(typing); hush = setTimeout(() => bubble.classList.remove('ac'), quiet ? 4500 : 8000); } }, 22);
 };
 const event = (name, detail) => dispatchEvent(new CustomEvent(name, { detail }));
 // Yazılan cümlede geçen kelimeye göre hazır cevap
@@ -30,9 +30,15 @@ const answers = [
   [/selam|merhaba|slm|naber|hey/, 'Selam! Arda hakkında ne bilmek istersin?'],
   [/tesekkur|sagol|eyvallah/, 'Ne demek, her zaman!'],
 ];
+// Cevap hem yazılan satırın altında hem Akbot'un balonunda görünür
+const reply = document.getElementById('cevap');
 const ask = text => {
-  if (!text.trim()) return; const hit = answers.find(a => a[0].test(plain(text)));
-  say(hit ? hit[1] : "Bunu bilmiyorum. LinkedIn'den Arda'ya sorabilirsin."); event('akbot', hit ? hit[2] || 'sevin' : 'uzgun');
+  text = text.trim(); if (!text) return; const hit = answers.find(a => a[0].test(plain(text))), out = hit ? hit[1] : "Bunu bilmiyorum. LinkedIn'den Arda'ya sorabilirsin.";
+  reply.hidden = false; reply.children[0].textContent = text; reply.children[1].textContent = out; reply.classList.remove('yeni'); void reply.offsetWidth; reply.classList.add('yeni');
+  say(out, true); event('akbot', hit ? hit[2] || 'sevin' : 'uzgun');
+  // Telefonda klavye kapanır ki cevap görünsün; dans ve küpler için sahneye çıkılır
+  if (matchMedia('(hover:none)').matches) field.blur();
+  setTimeout(() => (hit && hit[2] ? canvas : reply).scrollIntoView({ block: hit && hit[2] ? 'center' : 'nearest', behavior: calm ? 'auto' : 'smooth' }), 60);
 };
 const field = document.getElementById('satir');
 document.getElementById('sor').addEventListener('submit', e => { e.preventDefault(); ask(field.value); field.value = ''; });
