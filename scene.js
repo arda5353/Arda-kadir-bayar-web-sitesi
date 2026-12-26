@@ -169,6 +169,32 @@ function start(gl) {
     yv += (face0 + tiltY + THREE.MathUtils.clamp(vx * 5, -.9, .9) - yaw) * .012; yv *= .945; yaw += yv;
     pv += (tiltX - pitch) * .012; pv *= .945; pitch += pv;
   }
+  // Kartın arkasında süzülen 3D kod işaretleri
+  const signs = new THREE.Group(), glass = [0x3a3a3a, 0x1a1a1a].map(color => new THREE.MeshPhysicalMaterial({ color, roughness: .28, clearcoat: 1, clearcoatRoughness: .15 })); signs.position.z = -3; scene.add(signs);
+  const tube = (g, points, r, mat, soft) => {
+    const v = points.map(p => new THREE.Vector3(p[0], p[1], 0)), path = soft ? new THREE.CatmullRomCurve3(v) : new THREE.CurvePath();
+    if (!soft) v.slice(1).forEach((p, i) => path.add(new THREE.LineCurve3(v[i], p)));
+    if (soft) g.add(new THREE.Mesh(new THREE.TubeGeometry(path, 40, r, 14), mat)); else path.curves.forEach(l => g.add(new THREE.Mesh(new THREE.TubeGeometry(l, 1, r, 14), mat)));
+    (soft ? [v[0], v[v.length - 1]] : v).forEach(p => { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 12), mat); b.position.copy(p); g.add(b); });
+  };
+  const brace = f => [[.3 * f, .8], [.05 * f, .7], [0, .3], [-.28 * f, 0], [0, -.3], [.05 * f, -.7], [.3 * f, -.8]];
+  const draws = {
+    etiket: (g, m) => { tube(g, [[-.6, .5], [-1.15, 0], [-.6, -.5]], .12, m); tube(g, [[.22, .72], [-.22, -.72]], .12, m); tube(g, [[.6, .5], [1.15, 0], [.6, -.5]], .12, m); },
+    suslu: (g, m) => { [-1, 1].forEach(f => { const h = new THREE.Group(); h.position.x = f * .5; tube(h, brace(-f), .11, m, true); g.add(h); }); },
+    ag: (g, m) => { const p = [[-.7, .5], [-.7, -.5], [0, .8], [0, 0], [0, -.8], [.75, 0]]; p.forEach(a => { const b = new THREE.Mesh(new THREE.SphereGeometry(.2, 20, 16), m); b.position.set(a[0], a[1], 0); g.add(b); }); [[0, 2], [0, 3], [1, 3], [1, 4], [2, 5], [3, 5], [4, 5], [0, 4], [1, 2]].forEach(e => tube(g, [p[e[0]], p[e[1]]], .028, m)); },
+    diyez: (g, m) => { [[[-.2, .7], [-.4, -.7]], [[.4, .7], [.2, -.7]], [[-.65, .26], [.7, .26]], [[-.7, -.26], [.65, -.26]]].forEach(l => tube(g, l, .1, m)); },
+    kup: (g, m) => { g.add(new THREE.Mesh(new THREE.BoxGeometry(.95, .95, .95), m)); },
+  };
+  const floats = [['etiket', -3.7, 2.9, 0, 1, 0], ['suslu', 3.9, 1.7, -1, 1.1, 0], ['ag', -3.5, -2.6, -.5, 1, 0], ['diyez', 3.5, -2.3, .4, .85, 1], ['kup', -2.6, .3, -2.5, .7, 1], ['etiket', 2.9, 4.1, -3, .8, 1], ['suslu', -5.2, .4, -3, .75, 1], ['kup', 5, -.4, -3, .5, 0]].map(([k, x, y, z, s, c], i) => {
+    const g = new THREE.Group(); draws[k](g, glass[c]); g.scale.setScalar(s); g.userData = { x, y, z, i }; signs.add(g); return g;
+  });
+  let px = 0, py = 0, sx = 0, sy = 0, spread = 1;
+  if (!calm) addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  function drift(t) {
+    sx += (px - sx) * .05; sy += (py - sy) * .05;
+    floats.forEach(g => { const { x, y, z, i } = g.userData, far = 1 + z * .22; g.position.set(x * spread - sx * .5 * far, y + Math.sin(t * .7 + i * 1.9) * .22 + sy * .35 * far + fall * .5 * (1 + i % 3 * .4), z); g.rotation.set(Math.sin(t * .5 + i) * .35 + sy * .3, Math.sin(t * .42 + i * 2.3) * .7 + sx * .5, Math.sin(t * .33 + i) * .18); });
+    signs.visible = fall >= 0;
+  }
   const side = new THREE.Vector3();
   function place() {
     const a = pts[N - 1].p, c = pts[N].p;
@@ -185,11 +211,12 @@ function start(gl) {
     }
     rg.attributes.position.needsUpdate = true;
   }
-  function frame() { if (calm && held) for (let i = 0; i < 6; i++) physics(); place(); gl.render(scene, cam); }
+  function frame() { if (calm && held) for (let i = 0; i < 6; i++) physics(); place(); drift(calm ? 2 : performance.now() / 1000); gl.render(scene, cam); }
   function size() {
     W = canvas.clientWidth; H = canvas.clientHeight;
     gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.setSize(W, H, false);
     cam.aspect = W / H; cam.position.z = Math.max(5 / Math.tan(Math.PI / 12), 2.3 / Math.tan(Math.PI / 12) / (holder.clientWidth / H));
+    spread = Math.min(1, cam.position.z * .268 * holder.clientWidth / H / 4.6);
     // Tuval tüm girişi kaplar, kart kendi sütununda ortalanır
     const a = canvas.getBoundingClientRect(), b = holder.getBoundingClientRect();
     cam.setViewOffset(W, H, a.left + W / 2 - (b.left + b.width / 2), 0, W, H);

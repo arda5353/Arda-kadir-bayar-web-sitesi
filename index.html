@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arda Kadir Bayar</title>
-<meta name="claude:search" content="Arda Kadir Bayar'ın kişisel portfolyo sitesi: başarılar, deneyim, eğitim, sertifikalar, teknolojiler ve LinkedIn üzerinden iletişim. Siyah ve gri, ızgara zeminde gezinen yumuşak ışıklı tasarım; açılış ekranı, boyun askısında sallanan, çekilebilen ve döndürülebilen 3D fotoğraf kartı (arkasında LinkedIn QR kodu), HayatNFC projesi, sekmeli portfolyo, kayan teknoloji şeridi ve fareyi izleyen ve dokununca öpüşen Akbot ile Elpiş adlı iki 3D robot var. Personal portfolio, online CV, resume, developer portfolio.">
+<meta name="claude:search" content="Arda Kadir Bayar'ın kişisel portfolyo sitesi: başarılar, deneyim, eğitim, sertifikalar, teknolojiler ve LinkedIn üzerinden iletişim. Siyah ve gri, 3D animasyonlu tasarım: boyun askısında sallanan ve çekilebilen fotoğraf kartı (arkasında LinkedIn QR kodu), kaydırdıkça koddan sinir ağına, beyne ve buluta dönüşen parçacıklar, bulut, sanallaştırma, Linux ve ağ derslerini canlandıran 3D sunucular, kod satırlarıyla yönetilen küpler, HayatNFC projesi, sekmeli portfolyo ve hazır sorulara cevap veren 3D robot Akbot. Personal portfolio, online CV, resume, developer portfolio.">
 <meta name="description" content="Bulut bilişim öğrencisi ve yazılım geliştirici Arda Kadir Bayar'ın portfolyosu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Syne:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
-<link rel="stylesheet" href="style.css?v=455d1eca">
+<link rel="stylesheet" href="style.css?v=e76dad2d">
 <script>try{if(sessionStorage.getItem('giris2'))document.documentElement.classList.add('gordu');sessionStorage.setItem('giris2','1')}catch(e){}</script>
 </head>
 <body>
@@ -36,7 +36,7 @@
 <strong>Portfolyoma hoş geldin</strong><span>Arda Kadir Bayar</span>
 </div></div>
 
-<nav aria-label="Bölümler"><b>Arda Kadir Bayar</b><a href="#giris" class="on">Giriş</a><a href="#hakkimda">Hakkımda</a><a href="#projeler">Projeler</a><a href="#portfolyo">Portfolyo</a><a href="#iletisim">İletişim</a></nav>
+<nav aria-label="Bölümler"><b>Arda Kadir Bayar</b><a href="#giris" class="on">Giriş</a><a href="#hakkimda">Hakkımda</a><a href="#projeler">Projeler</a><a href="#lab">Lab</a><a href="#portfolyo">Portfolyo</a><a href="#iletisim">İletişim</a></nav>
 
 <main>
 <section id="giris" class="hero">
@@ -71,6 +71,16 @@
 </div>
 </section>
 
+<section class="yol" aria-label="Koddan buluta">
+<div class="yapis" aria-hidden="true"><canvas id="yol3d"></canvas></div>
+<div class="adimlar">
+<div class="adim"><div><h2>Kodla başladım</h2><p class="lead">Teknik lisede yazılım geliştirme okudum. Bugün Python, C# ve JavaScript ile yazıyorum.</p></div></div>
+<div class="adim"><div><h2>Sinir ağı örneklerle öğrenir</h2><p class="lead">Katman katman bağlı düğümler her örnekte biraz daha isabetli olur. Yapay zekânın temelinde bu yapı var.</p></div></div>
+<div class="adim"><div><h2>Yapay zekâyı projelerime ekledim</h2><p class="lead">Python projelerime yapay zekâ entegre ediyorum. Yapay Zekâ ve İnovasyon Hackathonu'nda ikinci oldum.</p></div></div>
+<div class="adim"><div><h2>Şimdi bulutu öğreniyorum</h2><p class="lead">Karabük Üniversitesi'nde bulut mimarileri, sanallaştırma ve Linux üzerine çalışıyorum.</p></div></div>
+</div>
+</section>
+
 <section id="projeler">
 <h2 class="mid">Projelerim</h2>
 <p class="sub">Geliştirdiğim ve denediğim işler</p>
@@ -85,6 +95,22 @@
 <p class="row"><a class="btn white" href="https://emirnetwork.github.io/hayatnfc/">Demoyu aç <svg><use href="#ok"/></svg></a></p>
 </div>
 </article>
+</section>
+
+<section id="lab">
+<h2 class="mid">Laboratuvar</h2>
+<p class="sub">Derslerimi ve kodu 3D olarak dene</p>
+<div class="box dersler">
+<div><h3>Üniversitede öğrendiklerim</h3><p class="dim">Karabük Üniversitesi, Bulut Bilişim Operatörlüğü</p>
+<div id="dersler" role="group" aria-label="Dersler"><button type="button" aria-pressed="true"><b>Bulut mimarileri</b><span>Web, uygulama ve veritabanı sunucuları işi paylaşır, kullanıcı hepsine buluttan ulaşır.</span></button><button type="button" aria-pressed="false"><b>Sanallaştırma</b><span>Hipervizör tek bir fiziksel sunucuyu böler, içinde birden fazla bilgisayar çalışır.</span></button><button type="button" aria-pressed="false"><b>Linux ve Unix</b><span>Sunucu terminalden yönetilir: dosyalar, kullanıcılar ve servisler.</span></button><button type="button" aria-pressed="false"><b>Ağ temelleri</b><span>Veri paketlere bölünür, yönlendirici her paketi doğru cihaza ulaştırır.</span></button></div></div>
+<canvas id="ders3d" role="img" aria-label="Seçilen dersi canlandıran 3D sunucular"></canvas>
+</div>
+<div class="box kodlama">
+<div class="editor"><h3>Kodla yönet</h3><p class="dim">Bir satıra dokun, küpler hemen uysun.</p>
+<ol id="kodlar"><li><button type="button" data-sekil="tek" data-hiz=".35" data-cikti="1 küp oluştu">kup = <b>Kup</b>()</button></li><li><button type="button" data-sekil="kup" data-hiz=".35" data-cikti="216 küp dizildi">kup.<b>cogalt</b>(<em>216</em>)</button></li><li><button type="button" data-sekil="" data-hiz="1.4" data-cikti="dönüş hızlandı">kup.<b>don</b>(hiz=<em>4</em>)</button></li><li><button type="button" data-sekil="kure" data-hiz=".5" data-cikti="küre hazır">kup.<b>kure_ol</b>()</button></li><li><button type="button" data-sekil="dalga" data-hiz=".25" data-cikti="dalga başladı">kup.<b>dalgalan</b>()</button></li><li><button type="button" data-sekil="sarmal" data-hiz=".7" data-cikti="DNA sarmalı hazır">kup.<b>dna_ol</b>()</button></li></ol>
+<p class="cikti mono" aria-live="off">&gt; <span id="cikti">hazır</span></p></div>
+<canvas id="kup3d" role="img" aria-label="Kod satırlarına göre şekil değiştiren 3D küpler"></canvas>
+</div>
 </section>
 
 <section id="portfolyo">
@@ -128,7 +154,8 @@
 <h2 class="mid">İletişim</h2>
 <p class="sub">Bir fikrin ya da projen varsa bana yaz</p>
 <div class="contact">
-<div class="robot"><canvas id="robot3d" role="img" aria-label="Akbot ve Elpiş, fareni gözleriyle izleyen iki 3D robot"></canvas><p id="balon" role="status"></p><p class="mono dim">Akbot ile Elpiş'e dokun</p></div>
+<div class="robot"><p id="balon" aria-hidden="true"></p><p id="balon-oku" class="gizli" role="status"></p><canvas id="robot3d" role="img" aria-label="Akbot, fareni gözleriyle izleyen 3D robot"></canvas>
+<div class="sorular" role="group" aria-label="Akbot'a sor"><button type="button" data-cevap="Bulut bilişim öğrencisi ve yazılım geliştirici. Ankara'da yaşıyor.">Arda kim?</button><button type="button" data-cevap="Python, C#, JavaScript, HTML ve CSS. Robotik kodlama da var.">Hangi dilleri biliyor?</button><button type="button" data-cevap="İyi! Yapay zekâ hackathonunda ikinci oldu, Python projelerinde de kullanıyor.">Yapay zekâyla arası nasıl?</button><button type="button" data-cevap="HayatNFC. Ekip arkadaşlarıyla yaptığı acil sağlık kimliği.">Projesi ne?</button></div></div>
 <form id="form" class="box">
 <h3>Bana yaz</h3><p>Mesajını hazırla, kopyala ve LinkedIn'den gönder.</p>
 <label for="ad">Adın</label><input id="ad" autocomplete="name" maxlength="80">
@@ -142,9 +169,10 @@
 </main>
 <dialog id="buyuk" aria-label="Sertifika"><img alt=""><p><button class="btn" id="geri" type="button">Önceki</button><button class="btn" id="ileri" type="button">Sonraki</button><button class="btn white" id="kapat" type="button">Kapat</button></p></dialog>
 <footer>© 2026 Arda Kadir Bayar</footer>
-<script src="site.js?v=f0415ec5"></script>
+<script src="site.js?v=904011c9"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="scene.js?v=80653d07"></script>
-<script src="robot.js?v=10b5a46d"></script>
+<script src="scene.js?v=b0365707"></script>
+<script src="robot.js?v=1a738210"></script>
+<script src="yapayzeka.js?v=1dcba45e"></script>
 </body>
 </html>

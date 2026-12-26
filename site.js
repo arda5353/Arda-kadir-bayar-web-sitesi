@@ -23,7 +23,7 @@ const show = new IntersectionObserver(es => es.filter(e => e.isIntersecting).for
   if (b && !calm) { let v = 0; b.textContent = 0; const up = setInterval(() => { b.textContent = ++v; if (v >= end) clearInterval(up); }, 220); }
 }), { threshold: .06 });
 $$('h2').forEach(t => { t.innerHTML = t.textContent.split(' ').map((w, i) => `<span class="w"><span style="--n:${i}">${w}</span></span>`).join(' '); show.observe(t); });
-$$('.about>div>:not(h2),.about>img,.stats>a,.sub,.proje,.tabs,.contact>*,[role=tabpanel]>:not(.cizgi)').forEach(s => { s.classList.add('fx'); show.observe(s); });
+$$('.about>div>:not(h2),.about>img,.stats>a,.sub,.proje,#lab .box,.tabs,.contact>*,[role=tabpanel]>:not(.cizgi)').forEach(s => { s.classList.add('fx'); show.observe(s); });
 
 // Kutular fareye doğru eğilir, kenarında ışık gezer
 if (!calm && matchMedia('(hover:hover)').matches) $$('article,.cert,.tech p,.stats a').forEach(el => {
